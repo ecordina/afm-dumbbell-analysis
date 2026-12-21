@@ -1,0 +1,13 @@
+name: afm-dumbbell
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - scikit-image
+  - pytest
+  - pip
+  - pip:
+      - AFMReader

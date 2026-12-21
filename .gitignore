@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+# data and results are not tracked
+*.jpk-qi-image
+*.jpk-qi-data
+*.npz
+*.npy
+cache/
+results/

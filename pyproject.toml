@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afm-dumbbell"
+version = "0.1.0"
+description = "Segmentation and B/E topology of AFM dumbbell objects in JPK QI height images"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-image", "AFMReader"]
+
+[tool.setuptools]
+packages = ["afm_dumbbell"]
