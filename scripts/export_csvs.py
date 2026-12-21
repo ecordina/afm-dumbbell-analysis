@@ -54,7 +54,7 @@ def main():
             v = im[lab == r.object_id]
             e_rows.append(dict(image=name, sample=name.rsplit(" ", 1)[0], object_id=r.object_id, E_height_max_nm=v.max(), E_height_p95_nm=pd.Series(v).quantile(.95),
                                E_height_median_nm=pd.Series(v).median(), E_height_mean_nm=v.mean(), length_nm=r.length_nm, mean_width_nm=r.mean_width_nm,
-                               area_nm2=r.area_nm2, quality=r.quality, flags=r.flags, is_aggregate=bool(r.is_aggregate), px_nm=round(prep["px_nm"], 3)))
+                               area_nm2=r.area_nm2, quality=r.quality, flags=r.flags, is_defect=bool(r.is_defect), px_nm=round(prep["px_nm"], 3)))
     pd.DataFrame(e_rows).round(3).to_csv(a.out / f"E_objects_heights_{a.year}.csv", index=False)
 
     for scope, per_image in res.items():

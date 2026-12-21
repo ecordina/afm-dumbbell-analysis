@@ -27,13 +27,13 @@ Sample labels come from `afm_dumbbell/config.py` (`SAMPLE_LABELS`).
 | `B_heights_raw_values_<year>_{clean,all}.csv` | one row per B: image, object, class, height (nm), diameter (nm) |
 | `E_objects_heights_<year>.csv` | one row per E-only object: heights (max, p95, median, mean), length, width, area, quality, flags |
 
-`clean` = standard thresholds, objects without flags. `all` = relaxed thresholds (small and low spots), flagged objects included, aggregates always excluded.
+`clean` = standard thresholds, objects without flags. `all` = relaxed thresholds (small and low spots), flagged objects included, defects always excluded.
 Heights are JPK calibrated heights in nm.
 
 ## Layout
 - `afm_dumbbell/preprocess.py` flatten, FFT filter, background correction, bad-row repair, baseline.
 - `afm_dumbbell/segmentation.py` objects, B regions, centreline, topology tables (`Params` holds all thresholds).
-- `afm_dumbbell/config.py` the two parameter sets, aggregate rule, sample labels.
+- `afm_dumbbell/config.py` the two parameter sets, defect rule, sample labels.
 - `afm_dumbbell/tables.py` per-image analysis and the pooled tables.
 - `tests/` smoke test on a synthetic image (no data needed): `pytest`.
 

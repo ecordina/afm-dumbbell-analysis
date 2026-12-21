@@ -18,9 +18,9 @@ PARAMS_STANDARD = Params(
 # Relaxed thresholds ("all" tables): also keeps small and low spots.
 PARAMS_RELAXED = replace(PARAMS_STANDARD, object_p95_min=1.8, min_area_nm2=15.0, min_extent_nm=4.0, material_threshold=1.2)
 
-# Tall AND wide round objects are aggregates, never analysed.
-AGGREGATE_HEIGHT_NM = 12.0
-AGGREGATE_AREA_NM2 = 400.0
+# Tall AND wide round objects are defects, never analysed.
+DEFECT_HEIGHT_NM = 12.0
+DEFECT_AREA_NM2 = 400.0
 
 # Folder name -> sample label (other folder names are used as they are, without the leading "export ").
 SAMPLE_LABELS = {
