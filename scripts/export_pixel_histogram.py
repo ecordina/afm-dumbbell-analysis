@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """Histogram of all pixel heights of all processed images (no median filter, no normalisation).
 
-    python scripts/export_pixel_histogram.py --data /path/to/data --out export --year 2026 [--cache cache]
+    python scripts/export_pixel_histogram.py --data /path/to/data --out export --year 2026 [--folders 'export P1log 50uM*'] [--tag 50uM] [--cache cache]
 
-Writes pixel_height_histogram_<year>.csv (0.1 nm bins, one count column per image plus the pooled counts),
-pixel_height_histogram_<year>_log.png and .svg (linear and logarithmic panels, bars coloured with the Spectral map).
+Writes pixel_height_histogram_<tag>.csv (0.1 nm bins, one count column per image plus the pooled counts),
+pixel_height_histogram_<tag>_log.png and .svg (linear and logarithmic panels, bars coloured with the Spectral map).
 Heights are those of the fully preprocessed images (afm_dumbbell.preprocess), calibrated JPK heights in nm.
 """
 from __future__ import annotations
@@ -32,8 +32,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", required=True, type=Path); ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--year", default="2026"); ap.add_argument("--folders", default="export*")
-    ap.add_argument("--cache", type=Path, default=None)
-    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument("--cache", type=Path, default=None); ap.add_argument("--tag", default=None, help="file name tag (default: the year)")
+    a = ap.parse_args(); tag = a.tag or a.year; a.out.mkdir(parents=True, exist_ok=True)
 
     images = find_images(a.data, a.year, a.folders)
     if not images:
@@ -49,7 +49,7 @@ def main():
     for name, v in pix.items():
         df[name] = np.histogram(v, bins=edges)[0]
     df["pooled"] = df[list(pix)].sum(axis=1)
-    df.to_csv(a.out / f"pixel_height_histogram_{a.year}.csv", index=False)
+    df.to_csv(a.out / f"pixel_height_histogram_{tag}.csv", index=False)
 
     # figure in the style of histogram_fibrils.ipynb: bars coloured by height, dashed threshold lines
     allpix = np.concatenate(list(pix.values()))
@@ -65,7 +65,7 @@ def main():
         ax.set_title(("Logarithmic" if log else "Linear") + f" distribution, {len(pix)} images pooled, {len(allpix):,} pixels")
         ax.legend(); ax.grid(alpha=0.15)
     for ext in ("png", "svg"):
-        fig.savefig(a.out / f"pixel_height_histogram_{a.year}_log.{ext}", dpi=200 if ext == "png" else None)
+        fig.savefig(a.out / f"pixel_height_histogram_{tag}_log.{ext}", dpi=200 if ext == "png" else None)
     print(len(pix), "images,", f"{len(allpix):,}", "pixels; min", round(allpix.min(), 2), "max", round(allpix.max(), 2))
 
 
