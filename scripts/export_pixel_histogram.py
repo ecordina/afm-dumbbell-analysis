@@ -26,6 +26,7 @@ from afm_dumbbell import PARAMS_STANDARD, preprocess  # noqa: E402
 
 BIN_WIDTH = 0.1
 COLORMAP, VMIN, VMAX = "Spectral", -2, 8
+B_REFERENCE_NM = 5.0   # reference line for B height on the figure only; not a pipeline parameter
 
 
 def main():
@@ -60,7 +61,7 @@ def main():
         for c, p in zip((e[:-1] + e[1:]) / 2, patches):
             p.set_facecolor(cmap(norm(c)))
         ax.axvline(PARAMS_STANDARD.material_threshold, color="black", ls="--", lw=1.5, label=f"Material threshold = {PARAMS_STANDARD.material_threshold} nm")
-        ax.axvline(PARAMS_STANDARD.b_peak, color="red", ls="--", lw=1.5, label=f"B peak threshold = {PARAMS_STANDARD.b_peak} nm")
+        ax.axvline(B_REFERENCE_NM, color="red", ls="--", lw=1.5, label=f"B threshold = {B_REFERENCE_NM:g} nm")
         ax.set_xlabel("Pixel height (nm)"); ax.set_ylabel("Pixel count")
         ax.set_title(("Logarithmic" if log else "Linear") + f" distribution, {len(pix)} images pooled, {len(allpix):,} pixels")
         ax.legend(); ax.grid(alpha=0.15)
