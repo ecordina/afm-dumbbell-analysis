@@ -18,6 +18,12 @@ python scripts/export_csvs.py --data /path/to/data --out results --year 2026 --c
 The first run filters each image (about a minute per image); `--cache` stores the filtered images so that later runs take seconds.
 Sample labels come from `afm_dumbbell/config.py` (`SAMPLE_LABELS`).
 
+Pixel height histogram of all processed images (CSV, log/linear PNG and SVG):
+```
+python scripts/export_pixel_histogram.py --data /path/to/data --out export --year 2026 --cache cache
+```
+`matplotlib` is required for this script.
+
 ## Output (in `--out`)
 | file | content |
 |---|---|

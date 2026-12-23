@@ -7,7 +7,7 @@ name = "afm-dumbbell"
 version = "0.1.0"
 description = "Segmentation and B/E topology of AFM dumbbell objects in JPK QI height images"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy", "pandas", "scikit-image", "AFMReader"]
+dependencies = ["numpy", "scipy", "pandas", "scikit-image", "matplotlib", "AFMReader"]
 
 [tool.setuptools]
 packages = ["afm_dumbbell"]
